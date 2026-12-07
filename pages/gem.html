@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gem details · Gems' Paradise</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wide">
+    <div class="card card-wide">
+      <div class="brand"><span class="gem-icon" aria-hidden="true">&#9670;</span><span>Gems' Paradise</span></div>
+      <div id="alert" role="alert" hidden></div>
+
+      <div class="topbar">
+        <a href="/dashboard" class="back">&larr; Back to search</a>
+        <button type="button" id="logout" class="btn btn-outline btn-small">Logout</button>
+      </div>
+
+      <article id="gem" hidden>
+        <h1 class="detail-title"><span id="gem-name"></span> <span id="gem-mm" class="gem-mm"></span></h1>
+        <p id="gem-desc" class="detail-desc"></p>
+        <dl id="facts" class="facts"></dl>
+        <p class="note">Prices are rough retail ranges for good commercial quality. Actual value depends on colour, clarity, cut, size, treatment and origin.</p>
+      </article>
+    </div>
+  </main>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/gem.js"></script>
+</body>
+</html>

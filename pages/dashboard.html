@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gem search · Gems' Paradise</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wide">
+    <div class="card card-wide">
+      <div class="brand"><span class="gem-icon" aria-hidden="true">&#9670;</span><span>Gems' Paradise</span></div>
+      <div id="alert" role="alert" hidden></div>
+
+      <div class="topbar">
+        <div>
+          <h1>Welcome, <span id="username">…</span>!</h1>
+          <p class="subtitle">Search any gem type by English name, Myanmar name, mineral family or colour.</p>
+        </div>
+        <button type="button" id="logout" class="btn btn-outline btn-small">Logout</button>
+      </div>
+
+      <form id="search-form" class="search">
+        <input id="q" name="q" type="search" placeholder="e.g. Ruby, ပတ္တမြား, Beryl, blue" aria-label="Search gems">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <p id="result-count" class="result-count"></p>
+      <div id="results" class="gem-grid"></div>
+    </div>
+  </main>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

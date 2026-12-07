@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · Gems' Paradise</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="center">
+    <div class="card">
+      <div class="brand"><span class="gem-icon" aria-hidden="true">&#9670;</span><span>Gems' Paradise</span></div>
+      <div id="alert" role="alert" hidden></div>
+
+      <h1>Create account</h1>
+      <p class="subtitle">Join Gems' Paradise in a few seconds.</p>
+
+      <form id="register-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required
+               pattern="[A-Z](?=.*\d).{7,}"
+               title="Start with an uppercase letter, at least 8 characters, at least one number">
+        <ul class="hint">
+          <li>Starts with an uppercase letter</li>
+          <li>At least 8 characters long</li>
+          <li>Contains at least one number</li>
+        </ul>
+
+        <label for="confirm_password">Confirm password</label>
+        <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+
+        <button type="submit" class="btn btn-primary">Create account</button>
+      </form>
+
+      <p class="footer-link"><a href="/login">Back to login</a></p>
+    </div>
+  </main>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/register.js"></script>
+</body>
+</html>
