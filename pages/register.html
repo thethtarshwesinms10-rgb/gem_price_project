@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Create account · Gems' Paradise</title>
+  <link rel="icon" href="/static/ruby.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <main class="center">
     <div class="card">
-      <div class="brand"><span class="gem-icon" aria-hidden="true">&#9670;</span><span>Gems' Paradise</span></div>
+      <div class="brand"><img class="gem-icon" src="/static/ruby.svg" alt="" width="34" height="34"><span>Gems' Paradise</span></div>
       <div id="alert" role="alert" hidden></div>
 
       <h1>Create account</h1>
@@ -18,6 +19,17 @@
       <form id="register-form">
         <label for="username">Username</label>
         <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required
+               placeholder="you@example.com">
+
+        <label for="phone">Phone number</label>
+        <div class="phone-row">
+          <select id="country" name="country" aria-label="Country"></select>
+          <input id="phone" name="phone" type="tel" autocomplete="tel-national" required
+                 placeholder="Phone number">
+        </div>
 
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="new-password" required
@@ -31,6 +43,8 @@
 
         <label for="confirm_password">Confirm password</label>
         <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+
+        <label class="check"><input type="checkbox" id="show-password"> Show password</label>
 
         <button type="submit" class="btn btn-primary">Create account</button>
       </form>

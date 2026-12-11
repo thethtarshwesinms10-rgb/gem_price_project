@@ -4,3 +4,4 @@ psycopg[binary]>=3.2
 itsdangerous>=2.2
 werkzeug>=3.0
 python-dotenv>=1.0
+phonenumbers>=8.13

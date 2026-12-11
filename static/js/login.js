@@ -1,8 +1,13 @@
 // Login page: show the "account created" message, then send the form to /api/login.
-if (new URLSearchParams(location.search).get("registered") === "1") {
+const params = new URLSearchParams(location.search);
+if (params.get("registered") === "1") {
   showAlert("Account created. Please log in.", "success");
-  history.replaceState(null, "", "/login"); // don't show it again on refresh
+} else if (params.get("reset") === "1") {
+  showAlert("Password updated. Please log in.", "success");
 }
+if (location.search) history.replaceState(null, "", "/login"); // don't show it again on refresh
+
+setupShowPassword("show-password", ["password"]);
 
 document.getElementById("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();

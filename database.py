@@ -104,7 +104,17 @@ def get_db():
 
 
 def ensure_database():
-    """Create the target database if it does not exist yet."""
+    """Create the target database if it does not exist yet.
+
+    On a host such as Render the database already exists (and creating one is not
+    allowed), so first just try to connect to it.
+    """
+    try:
+        psycopg.connect(DATABASE_URL).close()
+        return
+    except psycopg.OperationalError as e:
+        if "does not exist" not in str(e):
+            raise
     dbname = conninfo_to_dict(DATABASE_URL).get("dbname", "gems_paradise")
     admin_url = make_conninfo(DATABASE_URL, dbname="postgres")
     with psycopg.connect(admin_url, autocommit=True) as conn:
@@ -124,6 +134,29 @@ def init_db():
                 id            SERIAL PRIMARY KEY,
                 username      VARCHAR(80) UNIQUE NOT NULL,
                 password_hash TEXT NOT NULL
+            )""")
+        # Columns added later: safe on an existing table.
+        conn.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(254)")
+        conn.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(20)")
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_phone_key ON users (phone)")
+        # One account per email (case-insensitive). Skipped with a warning if old
+        # data already has the same email twice.
+        try:
+            with conn.transaction():
+                conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_email_key "
+                             "ON users (lower(email))")
+        except psycopg.errors.UniqueViolation:
+            print("WARNING: some accounts share an email; users_email_key not created.")
+        # One row per "forgot password" code. Only a hash of the code is stored.
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS password_resets (
+                id         SERIAL PRIMARY KEY,
+                user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                code_hash  TEXT NOT NULL,
+                expires_at TIMESTAMPTZ NOT NULL,
+                attempts   INTEGER NOT NULL DEFAULT 0,
+                used       BOOLEAN NOT NULL DEFAULT FALSE,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT now()
             )""")
         conn.execute("""
             CREATE TABLE IF NOT EXISTS gems (

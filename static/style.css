@@ -50,12 +50,8 @@ main.wide { padding: 40px 24px; display: flex; justify-content: center; }
   margin-bottom: 20px;
 }
 .gem-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 32px; height: 32px;
-  border-radius: 10px;
-  color: #fff;
-  background: linear-gradient(135deg, var(--purple), var(--emerald-light));
+  width: 34px; height: 34px;
+  filter: drop-shadow(0 3px 4px rgba(159, 18, 57, .35));
 }
 
 h1 { font-size: 1.5rem; margin: 0 0 4px; }
@@ -63,7 +59,8 @@ h1 { font-size: 1.5rem; margin: 0 0 4px; }
 
 label { display: block; font-weight: 600; font-size: .9rem; margin: 16px 0 6px; }
 
-input[type=text], input[type=password], input[type=search] {
+input[type=text], input[type=password], input[type=search],
+input[type=email], input[type=tel] {
   width: 100%;
   padding: 11px 14px;
   font: inherit;
@@ -124,6 +121,54 @@ input:focus {
 .alert-success { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
 
 .footer-link { text-align: center; margin: 18px 0 0; }
+.optional { font-weight: 400; color: var(--muted); }
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-weight: 500;
+  font-size: .88rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--emerald); }
+
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.row-between .check { margin-top: 10px; }
+.forgot-link { font-size: .88rem; margin-top: 10px; text-decoration: none; font-weight: 600; }
+.forgot-link:hover { text-decoration: underline; }
+
+/* Country dropdown + phone number side by side */
+.phone-row { display: flex; gap: 8px; }
+.phone-row select {
+  flex: 0 0 42%;
+  min-width: 0;
+  padding: 11px 10px;
+  font: inherit;
+  font-size: .9rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+}
+.phone-row select:focus { border-color: var(--emerald); box-shadow: 0 0 0 4px rgba(16, 185, 129, .2); }
+.phone-row input { flex: 1; min-width: 0; }
+
+/* A button that looks like a link (Resend code) */
+.link-btn {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--purple);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-btn:disabled { color: var(--muted); text-decoration: none; cursor: default; }
 a { color: var(--purple); }
 
 /* ---------- Dashboard / search ---------- */

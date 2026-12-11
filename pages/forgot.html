@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgot password · Gems' Paradise</title>
+  <link rel="icon" href="/static/ruby.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="center">
+    <div class="card">
+      <div class="brand"><img class="gem-icon" src="/static/ruby.svg" alt="" width="34" height="34"><span>Gems' Paradise</span></div>
+      <div id="alert" role="alert" hidden></div>
+
+      <h1>Forgot password</h1>
+
+      <!-- Step 1: ask for the email and send a code -->
+      <form id="send-form">
+        <p class="subtitle">Enter the email of your account. We will email you a 6-digit code.</p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required autofocus
+               placeholder="you@example.com">
+        <button type="submit" class="btn btn-primary">Send code</button>
+      </form>
+
+      <!-- Step 2: enter the code and a new password -->
+      <form id="reset-form" hidden>
+        <p class="subtitle">Enter the code sent to <strong id="sent-to"></strong> and choose a new password.</p>
+        <label for="code">Code</label>
+        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+               maxlength="6" pattern="[0-9]{6}" title="6-digit code" required>
+
+        <label for="password">New password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required
+               pattern="[A-Z](?=.*\d).{7,}"
+               title="Start with an uppercase letter, at least 8 characters, at least one number">
+        <ul class="hint">
+          <li>Starts with an uppercase letter</li>
+          <li>At least 8 characters long</li>
+          <li>Contains at least one number</li>
+        </ul>
+
+        <label for="confirm_password">Confirm new password</label>
+        <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+
+        <label class="check"><input type="checkbox" id="show-password"> Show password</label>
+
+        <button type="submit" class="btn btn-primary">Reset password</button>
+        <p class="footer-link">
+          Didn't get the code? Check your spam folder, or
+          <button type="button" id="resend" class="link-btn">Resend code</button>
+          · <a href="#" id="change-email">Use another email</a>
+        </p>
+      </form>
+
+      <p class="footer-link"><a href="/login">Back to login</a></p>
+    </div>
+  </main>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/forgot.js"></script>
+</body>
+</html>

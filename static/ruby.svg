@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ruby">
+  <title>Ruby</title>
+  <!-- Crown (top facets) -->
+  <polygon points="4,26 14,14 22,26" fill="#e11d48"/>
+  <polygon points="14,14 32,14 22,26" fill="#fb7185"/>
+  <polygon points="22,26 32,14 42,26" fill="#f43f5e"/>
+  <polygon points="32,14 50,14 42,26" fill="#fda4af"/>
+  <polygon points="42,26 50,14 60,26" fill="#be123c"/>
+  <!-- Pavilion (bottom facets) -->
+  <polygon points="4,26 22,26 32,56" fill="#9f1239"/>
+  <polygon points="22,26 42,26 32,56" fill="#e11d48"/>
+  <polygon points="42,26 60,26 32,56" fill="#881337"/>
+  <!-- Facet edges -->
+  <g fill="none" stroke="#4c0519" stroke-opacity=".35" stroke-width=".8" stroke-linejoin="round">
+    <polygon points="14,14 50,14 60,26 32,56 4,26"/>
+    <polyline points="4,26 60,26"/>
+    <polyline points="14,14 22,26 32,14 42,26 50,14"/>
+    <polyline points="22,26 32,56 42,26"/>
+  </g>
+  <!-- Sparkle -->
+  <path d="M27 17.5 L28.2 20.3 L31 21.5 L28.2 22.7 L27 25.5 L25.8 22.7 L23 21.5 L25.8 20.3 Z" fill="#fff" opacity=".9"/>
+</svg>
